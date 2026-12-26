@@ -13,9 +13,17 @@ jobs:
           submodules: recursive
       - name: Build firmware
         run: qmk compile -kb sharkoon/skiller_sgk50_s3 -km via
+      - name: Show build output
+        run: |
+          ls -la .build/ || true
+          find . -maxdepth 4 \( -name "*.bin" -o -name "*.hex" -o -name "*.uf2" \) || true
       - name: Archive firmware
         uses: actions/upload-artifact@v4
         with:
           name: firmware
-          path: .build/*.bin
+          path: |
+            .build/*
+            **/*.bin
+            **/*.hex
+            **/*.uf2
           if-no-files-found: error
